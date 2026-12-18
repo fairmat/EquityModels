@@ -100,7 +100,7 @@ namespace Heston
             this.zrFunc = equityCalData.zrFunc;
             
             // Generates common random numbers
-            I = (int)Math.Ceiling(cpmd.Maturity[Range.End] / dt);
+            I = LegacyCast.ToInt32(Math.Ceiling(cpmd.Maturity[Range.End] / dt));
             epsilon = new Matrix(I, 2*N);
             NewRandomNumbers();
 
@@ -197,7 +197,7 @@ namespace Heston
         /// <returns>Scenarios: the first component is time step, the second one is the underlying path.</returns>
         unsafe Vector[] SimulateScenariosMT(double s0, double v0, double kappa, double theta, double sigma, double rho, double horizon)
         {
-            int I = (int)Math.Ceiling(horizon / dt);
+            int I = LegacyCast.ToInt32(Math.Ceiling(horizon / dt));
             var paths = new Vector[I + 1];
             for (int i = 0; i <= I;i++ )
                 paths[i] = new Vector(N, false);
@@ -225,7 +225,7 @@ namespace Heston
 
             double chol22 = Math.Sqrt(1 - rho * rho);
 
-            int I = (int)Math.Ceiling(horizon / dt);
+            int I = LegacyCast.ToInt32(Math.Ceiling(horizon / dt));
            
             for(int p=sp;p<ep;p++)
                 paths[0][p] = s0;
@@ -290,12 +290,12 @@ namespace Heston
 
         double CallPrice(Vector[] paths, double strike, double maturity)
         {
-            int z = (int)(maturity / dt);
+            int z = LegacyCast.ToInt32(maturity / dt);
             return PositivePartMean(paths[z] - strike) * Math.Exp(-this.zrFunc.Evaluate(maturity) * maturity);
         }
         double PutPrice(Vector[] paths, double strike, double maturity)
         {
-            int z = (int)(maturity / dt);
+            int z = LegacyCast.ToInt32(maturity / dt);
             return PositivePartMean(strike - paths[z]) * Math.Exp(-this.zrFunc.Evaluate(maturity) * maturity);
         }
 

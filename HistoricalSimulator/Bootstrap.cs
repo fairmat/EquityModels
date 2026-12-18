@@ -70,7 +70,7 @@ namespace HistoricalSimulator
 
                 // Selects a vector of returns.
                 double u = Engine.Generator.Uniform();
-                int z = (int)(u * this.returns.Length);
+                int z = LegacyCast.ToInt32(u * this.returns.Length);
                 for (int c = 0; c < components; c++)
                     outDynamic[i, c] = outDynamic[i - 1, c] * Math.Exp(this.returns[z][c] * dt);
             }
